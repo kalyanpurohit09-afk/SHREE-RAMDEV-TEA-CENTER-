@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Ramdev Tea Center | Bardoli Online Pickup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .flipkart-blue { background-color: #2874f0; }
+        .flipkart-yellow { background-color: #fb641b; }
+        body { font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+        .product-card { transition: transform 0.2s, box-shadow 0.2s; border: 1px solid #e0e0e0; height: 100%; display: flex; flex-direction: column; background: white; }
+        .product-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); border-color: #2874f0; }
+        .category-title { border-bottom: 3px solid #2874f0; display: inline-block; padding-bottom: 2px; margin-bottom: 20px; color: #111; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        input:focus { border-color: #2874f0; box-shadow: 0 0 0 2px rgba(40, 116, 240, 0.2); }
+        .animate-pop { animation: pop 0.3s ease-out; }
+        @keyframes pop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <header class="flipkart-blue p-3 text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex justify-between items-center px-4">
+            <div class="flex flex-col">
+                <h1 class="text-2xl font-bold italic leading-none tracking-tight">Shree Ramdev</h1>
+                <span class="text-[11px] italic text-yellow-400 font-bold uppercase">Tea Center Plus <span class="text-white">+</span></span>
+            </div>
+            <button class="bg-white text-blue-600 px-6 py-1.5 text-sm font-bold rounded-sm shadow hover:bg-gray-100 transition">MENU</button>
+        </div>
+    </header>
+
+    <div class="bg-white border-b p-3 shadow-sm sticky top-[68px] z-40">
+        <div class="container mx-auto px-4">
+            <p class="text-xs md:text-sm text-gray-700 font-medium text-center md:text-left">
+                <span class="text-blue-600 mr-1">📍</span> <b>Pickup:</b> Sardar Arcade ni Saame, Gopal Locho ni Gali, Bardoli.
+            </p>
+        </div>
+    </div>
+
+    <main class="container mx-auto p-4 pb-24 max-w-6xl">
+        
+        <div class="bg-white p-6 mb-8 rounded-lg shadow-sm border border-blue-100 mt-4 animate-pop">
+            <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wide">Aapka Pura Naam (Full Name):</label>
+            <input type="text" id="userName" class="w-full md:w-1/2 border border-gray-300 p-3 rounded-md outline-none text-lg font-medium transition" placeholder="Jaise: Purushottam Bhai">
+            <p class="text-[10px] text-blue-600 mt-2 font-bold uppercase tracking-wider">⚡ Pehle naam likhein, fir niche se item select karein</p>
+        </div>
+
+        <h2 class="category-title text-sm">☕ Freshly Brewed Chai & Coffee</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+            <div class="product-card rounded-md overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1544787210-2211d44b565a?w=400" class="h-40 object-cover border-b">
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="text-sm font-bold text-gray-800">Regular Chai</h3>
+                    <div class="flex flex-col gap-2 mt-auto">
+                        <button onclick="orderItem('Regular Chai (Half)', '10')" class="bg-blue-50 text-blue-700 text-xs font-bold py-2 border border-blue-200 rounded hover:bg-blue-600 hover:text-white transition">Half - ₹10</button>
+                        <button onclick="orderItem('Regular Chai (Full)', '25')" class="bg-blue-600 text-white text-xs font-bold py-2 rounded shadow-sm hover:bg-blue-700 transition">Full - ₹25</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card rounded-md overflow-hidden border-orange-100">
+                <img src="https://images.unsplash.com/photo-1594631252845-29fc45865157?w=400" class="h-40 object-cover border-b">
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="text-sm font-bold text-orange-700">Special Masala Chai</h3>
+                    <div class="flex flex-col gap-2 mt-auto">
+                        <button onclick="orderItem('Special Chai (Half)', '20')" class="bg-orange-50 text-orange-700 text-xs font-bold py-2 border border-orange-200 rounded hover:bg-orange-600 hover:text-white transition">Half - ₹20</button>
+                        <button onclick="orderItem('Special Chai (Full)', '25')" class="bg-orange-600 text-white text-xs font-bold py-2 rounded shadow-sm hover:bg-orange-700 transition">Full - ₹25</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card rounded-md overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400" class="h-40 object-cover border-b">
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="text-sm font-bold text-gray-800">Strong Coffee</h3>
+                    <div class="flex flex-col gap-2 mt-auto">
+                        <button onclick="orderItem('Coffee (Half)', '10')" class="bg-blue-50 text-blue-700 text-xs font-bold py-2 border border-blue-200 rounded">Half - ₹10</button>
+                        <button onclick="orderItem('Coffee (Full)', '25')" class="bg-blue-600 text-white text-xs font-bold py-2 rounded">Full - ₹25</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card rounded-md overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1550583724-125581f77033?w=400" class="h-40 object-cover border-b">
+                <div class="p-3 flex flex-col flex-grow text-center">
+                    <h3 class="text-sm font-bold text-gray-800">Hot Milk</h3>
+                    <div class="flex gap-2 mt-auto">
+                        <button onclick="orderItem('Milk (Half)', '10')" class="bg-gray-100 flex-1 py-2 rounded text-xs font-bold">₹10</button>
+                        <button onclick="orderItem('Milk (Full)', '25')" class="bg-blue-600 text-white flex-1 py-2 rounded text-xs font-bold">₹25</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="category-title text-sm">🍪 Biscuits (₹5)</h2>
+        <div class="flex space-x-4 overflow-x-auto pb-6 px-1 mb-8">
+            <script>
+                const biscuits = ["20-20", "Monaco", "Parle-G", "Good Day", "Krackjack", "Cream Bounce"];
+                biscuits.forEach(b => {
+                    document.write(`
+                        <div class="min-w-[140px] bg-white border border-gray-200 p-4 text-center rounded-lg shadow-sm">
+                            <h3 class="text-xs font-bold text-gray-700 mb-3 uppercase tracking-tighter">${b}</h3>
+                            <button onclick="orderItem('${b} Biscuit', '5')" class="flipkart-yellow text-white text-[10px] font-bold w-full py-2 rounded shadow uppercase tracking-wide">Pickup ₹5</button>
+                        </div>
+                    `);
+                });
+            </script>
+        </div>
+
+        <h2 class="category-title text-sm mt-6">🍃 Mukhwas & Pan Masala</h2>
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden mb-12">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-blue-600 text-white">
+                    <tr>
+                        <th class="p-4 font-bold uppercase tracking-wider text-xs">Product</th>
+                        <th class="p-4 font-bold uppercase tracking-wider text-xs text-center">Price</th>
+                        <th class="p-4 font-bold uppercase tracking-wider text-xs text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-10
+  
